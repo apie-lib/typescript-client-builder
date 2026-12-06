@@ -25,9 +25,9 @@ class TypescriptClientBuilderServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\TypescriptClientBuilder\RouteDefinitions\CodeRouteDefinitionProvider::class,
-            array (
-              0 => 
-              array (
+            array(
+              0 =>
+              array(
                 'name' => 'apie.common.route_definition',
               ),
             )
@@ -70,7 +70,7 @@ class TypescriptClientBuilderServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\TypescriptClientBuilder\Controllers\Es6CodeController::class,
-            array (
+            array(
               0 => 'controller.service_arguments',
             )
         );
@@ -86,7 +86,7 @@ class TypescriptClientBuilderServiceProvider extends ServiceProvider
         \Apie\ServiceProviderGenerator\TagMap::register(
             $this->app,
             \Apie\TypescriptClientBuilder\Controllers\PlaygroundController::class,
-            array (
+            array(
               0 => 'controller.service_arguments',
             )
         );
