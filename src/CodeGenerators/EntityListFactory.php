@@ -4,7 +4,9 @@ namespace Apie\TypescriptClientBuilder\CodeGenerators;
 use Apie\Core\BoundedContext\BoundedContextHashmap;
 use Apie\Core\Context\ApieContext;
 use Apie\Core\ContextConstants;
+use Apie\Core\Metadata\Fields\FieldInterface;
 use Apie\Core\Metadata\MetadataFactory;
+use Apie\Core\Metadata\MetadataInterface;
 
 final class EntityListFactory
 {
@@ -20,32 +22,35 @@ final class EntityListFactory
         $creationMetadata = MetadataFactory::getCreationMetadata($entityClass, $context);
         $modificationMetadata = MetadataFactory::getModificationMetadata($entityClass, $context);
         $resultMetadata = MetadataFactory::getResultMetadata($entityClass, $context);
-        $foundProperties = array_keys(array_merge(
-            $creationMetadata->getHashmap()->toArray(),
-            $modificationMetadata->getHashmap()->toArray(),
-            $resultMetadata->getHashmap()->toArray()
-        ));
+        $creationFields = $this->getFields($creationMetadata);
+        $modificationFields = $this->getFields($modificationMetadata);
+        $resultFields = $this->getFields($resultMetadata);
+        $foundProperties = array_keys(array_merge($creationFields, $modificationFields, $resultFields));
         foreach ($foundProperties as $propertyName) {
             $properties[$propertyName] = [
                 'type' => 'createProperty',
                 'entityName' => $entityClass->getShortName(),
                 'propertyName' => $propertyName,
-                'writableOnCreation' => false,
-                'writableOnModification' => false,
-                'readable' => false,
+                'writableOnCreation' => isset($creationFields[$propertyName]),
+                'writableOnModification' => isset($modificationFields[$propertyName]),
+                'readable' => isset($resultFields[$propertyName]),
             ];
-        }
-        foreach ($creationMetadata->getHashmap() as $propertyName => $metadata) {
-            $properties[$propertyName]['writableOnCreation'] = true;
-        }
-        foreach ($modificationMetadata->getHashmap() as $propertyName => $metadata) {
-            $properties[$propertyName]['writableOnModification'] = true;
-        }
-        foreach ($resultMetadata->getHashmap() as $propertyName => $metadata) {
-            $properties[$propertyName]['readable'] = true;
         }
         $todoList = [...$todoList, ...array_values($properties)];
         return $todoList;
+    }
+
+    /**
+     * Fields filled from the context are not exposed by the API, so they are left out.
+     *
+     * @return array<string, FieldInterface>
+     */
+    private function getFields(MetadataInterface $metadata): array
+    {
+        return array_filter(
+            $metadata->getHashmap()->toArray(),
+            fn (FieldInterface $field) => $field->isField()
+        );
     }
 
     /**

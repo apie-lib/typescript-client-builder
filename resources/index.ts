@@ -484,24 +484,20 @@ export class BrowserPlayground {
       this.selectedContext,
       this.selectedEntity
     )
+      .filter(d => d.writableOnCreation)
       .map(
         d => `
           <label>
             ${this.esc(d.propertyName)}
 
             <span class="flags">
-              ${d.writableOnCreation ? "W" : "—"} /
+              W /
               ${d.readable ? "R" : "—"}
             </span>
 
             <input
               data-create="${this.esc(d.propertyName)}"
-              ${d.writableOnCreation ? "" : "disabled"}
-              placeholder="${
-                d.writableOnCreation
-                  ? "writable on creation"
-                  : "read-only on creation"
-              }"
+              placeholder="writable on creation"
             >
           </label>
         `
@@ -587,24 +583,20 @@ export class BrowserPlayground {
           this.selectedContext,
           this.selectedEntity
         )
+          .filter(d => d.writableOnModification)
           .map(
             d => `
               <label>
                 ${this.esc(d.propertyName)}
 
                 <span class="flags">
-                  ${d.writableOnModification ? "W" : "—"} /
+                  W /
                   ${d.readable ? "R" : "—"}
                 </span>
 
                 <input
                   data-form="${this.esc(d.propertyName)}"
-                  ${d.writableOnModification ? "" : "disabled"}
-                  placeholder="${
-                    d.writableOnModification
-                      ? "writable on modification"
-                      : "not writable on modification"
-                  }"
+                  placeholder="writable on modification"
                 >
               </label>
             `

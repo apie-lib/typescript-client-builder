@@ -287,9 +287,8 @@ var BrowserPlayground = /** @class */ (function () {
     BrowserPlayground.prototype.createFields = function () {
         var _this = this;
         return this.defs(this.selectedContext, this.selectedEntity)
-            .map(function (d) { return "\n          <label>\n            ".concat(_this.esc(d.propertyName), "\n\n            <span class=\"flags\">\n              ").concat(d.writableOnCreation ? "W" : "—", " /\n              ").concat(d.readable ? "R" : "—", "\n            </span>\n\n            <input\n              data-create=\"").concat(_this.esc(d.propertyName), "\"\n              ").concat(d.writableOnCreation ? "" : "disabled", "\n              placeholder=\"").concat(d.writableOnCreation
-            ? "writable on creation"
-            : "read-only on creation", "\"\n            >\n          </label>\n        "); })
+            .filter(function (d) { return d.writableOnCreation; })
+            .map(function (d) { return "\n          <label>\n            ".concat(_this.esc(d.propertyName), "\n\n            <span class=\"flags\">\n              W /\n              ").concat(d.readable ? "R" : "—", "\n            </span>\n\n            <input\n              data-create=\"").concat(_this.esc(d.propertyName), "\"\n              placeholder=\"writable on creation\"\n            >\n          </label>\n        "); })
             .join("");
     };
     BrowserPlayground.prototype.entityPanel = function () {
@@ -317,9 +316,8 @@ var BrowserPlayground = /** @class */ (function () {
     BrowserPlayground.prototype.formPanel = function () {
         var _this = this;
         return "\n      <div class=\"form-box\">\n        <h3>Modification form</h3>\n\n        ".concat(this.defs(this.selectedContext, this.selectedEntity)
-            .map(function (d) { return "\n              <label>\n                ".concat(_this.esc(d.propertyName), "\n\n                <span class=\"flags\">\n                  ").concat(d.writableOnModification ? "W" : "—", " /\n                  ").concat(d.readable ? "R" : "—", "\n                </span>\n\n                <input\n                  data-form=\"").concat(_this.esc(d.propertyName), "\"\n                  ").concat(d.writableOnModification ? "" : "disabled", "\n                  placeholder=\"").concat(d.writableOnModification
-            ? "writable on modification"
-            : "not writable on modification", "\"\n                >\n              </label>\n            "); })
+            .filter(function (d) { return d.writableOnModification; })
+            .map(function (d) { return "\n              <label>\n                ".concat(_this.esc(d.propertyName), "\n\n                <span class=\"flags\">\n                  W /\n                  ").concat(d.readable ? "R" : "—", "\n                </span>\n\n                <input\n                  data-form=\"").concat(_this.esc(d.propertyName), "\"\n                  placeholder=\"writable on modification\"\n                >\n              </label>\n            "); })
             .join(""), "\n\n        <button id=\"save-form\" class=\"primary\">\n          Apply form & persist\n        </button>\n      </div>\n    ");
     };
     BrowserPlayground.prototype.bindEntityActions = function () {
